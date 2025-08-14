@@ -20,7 +20,7 @@ namespace Rentier.Bot
             _logger = logger;
             _configuration = config;
             var accessToken = config.GetValue<string>("AccessToken");
-            if (accessToken == null) throw new ArgumentNullException("Внесите в конфигурацию токен доступа");
+            if (accessToken == null) throw new ArgumentNullException("пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ");
             _botClient = new TelegramBotClient(accessToken);
             var receiverOptions = new ReceiverOptions
             {
@@ -35,7 +35,10 @@ namespace Rentier.Bot
 
         private async Task HandlePollingErrorAsync(ITelegramBotClient client, Exception exception, CancellationToken token)
         {
-            _logger.LogInformation("Возникло исключение: {msg}", exception.Message);
+            await Task.Run(() =>
+            {
+                _logger.LogInformation("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: {msg}", exception.Message);
+            });
         }
 
         private async Task HandleUpdateAsync(ITelegramBotClient client, Update update, CancellationToken token)
@@ -60,7 +63,7 @@ namespace Rentier.Bot
                 case Commands.start:
                     Message sentMessage = await client.SendTextMessageAsync(
                     chatId: update.Message.Chat.Id,
-                    text: "Отлично! Теперь мы плодотворно поработаем.",
+                    text: "пїЅпїЅпїЅпїЅпїЅпїЅпїЅ! пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.",
                     cancellationToken: token); break;
             }
             return;
