@@ -4,8 +4,9 @@ using Xunit.Abstractions;
 
 namespace Rentier.Tests
 {
-    public class UnitTest1
+    public class UnitTest1  
     {
+        //git check
         private readonly ITestOutputHelper _output;
         public UnitTest1(ITestOutputHelper output)
         {
