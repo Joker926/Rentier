@@ -19,6 +19,8 @@ namespace Rentier.Tests
             
             var meters = new List<Meter>();
             var hotWM1 = new ColdWaterMeter(rateRepo) { SerialNumber = "491409893" };
+            hotWM1.Values.Add(new MeterValue { Year = 2025, Month = 10, Value = 394.45M });
+            hotWM1.Values.Add(new MeterValue { Year = 2025, Month = 09, Value = 386.82M });
             hotWM1.Values.Add(new MeterValue { Year = 2025, Month = 08, Value = 378.11M });
             hotWM1.Values.Add(new MeterValue { Year = 2025, Month = 07, Value = 368.18M });
             hotWM1.Values.Add(new MeterValue { Year = 2025, Month = 06, Value = 358.35M });
@@ -38,6 +40,8 @@ namespace Rentier.Tests
             hotWM1.Values.Add(new MeterValue { Year = 2023, Month = 03, Value = 123.94M });
             hotWM1.Values.Add(new MeterValue { Year = 2023, Month = 02, Value = 114.22M });
             var hotWM2 = new ColdWaterMeter(rateRepo) { SerialNumber = "491409908" };
+            hotWM2.Values.Add(new MeterValue { Year = 2025, Month = 10, Value = 33.55M });
+            hotWM2.Values.Add(new MeterValue { Year = 2025, Month = 09, Value = 33.09M });
             hotWM2.Values.Add(new MeterValue { Year = 2025, Month = 08, Value = 32.33M });
             hotWM2.Values.Add(new MeterValue { Year = 2025, Month = 07, Value = 31.47M });
             hotWM2.Values.Add(new MeterValue { Year = 2025, Month = 06, Value = 30.53M });
@@ -58,6 +62,8 @@ namespace Rentier.Tests
             hotWM2.Values.Add(new MeterValue { Year = 2023, Month = 02, Value = 7.45M });
             //------
             var coldWM1 = new HotWaterMeter(rateRepo) { SerialNumber = "BC730756" };
+            coldWM1.Values.Add(new MeterValue { Year = 2025, Month = 10, Value = 61.53M });
+            coldWM1.Values.Add(new MeterValue { Year = 2025, Month = 09, Value = 59.24M });
             coldWM1.Values.Add(new MeterValue { Year = 2025, Month = 08, Value = 57.06M });
             coldWM1.Values.Add(new MeterValue { Year = 2025, Month = 07, Value = 55.96M });
             coldWM1.Values.Add(new MeterValue { Year = 2025, Month = 06, Value = 54.96M });
@@ -77,6 +83,8 @@ namespace Rentier.Tests
             coldWM1.Values.Add(new MeterValue { Year = 2023, Month = 03, Value = 11.89M });
             coldWM1.Values.Add(new MeterValue { Year = 2023, Month = 02, Value = 11.26M });
             var coldWM2 = new HotWaterMeter(rateRepo) { SerialNumber = "BC730741" };
+            coldWM2.Values.Add(new MeterValue { Year = 2025, Month = 10, Value = 35.44M });
+            coldWM2.Values.Add(new MeterValue { Year = 2025, Month = 09, Value = 34.43M });
             coldWM2.Values.Add(new MeterValue { Year = 2025, Month = 08, Value = 33.17M });
             coldWM2.Values.Add(new MeterValue { Year = 2025, Month = 07, Value = 32.29M });
             coldWM2.Values.Add(new MeterValue { Year = 2025, Month = 06, Value = 31.56M });
@@ -115,6 +123,8 @@ namespace Rentier.Tests
             electroM.Values.Add(new MeterValue { Year = 2025, Month = 06, Value = 5710.2M });
             electroM.Values.Add(new MeterValue { Year = 2025, Month = 07, Value = 5783.7M });
             electroM.Values.Add(new MeterValue { Year = 2025, Month = 08, Value = 5868.3M });
+            electroM.Values.Add(new MeterValue { Year = 2025, Month = 09, Value = 5953.8M });
+            electroM.Values.Add(new MeterValue { Year = 2025, Month = 10, Value = 6031.2M });
             meters.Add(hotWM1);
             meters.Add(hotWM2);
             meters.Add(electroM);
@@ -128,7 +138,7 @@ namespace Rentier.Tests
             rateTypes.Add(RateType.Canalization);
 
             var realEst = new RealEstate(rateRepo) { FixPrice = 19000, MeterList = meters, Rates = rateTypes };
-            var result = realEst.Compute(new DateOnly(2025,08,15));
+            var result = realEst.Compute(new DateOnly(2025,10,15));
             _output.WriteLine(result.SummaryText);
             _output.WriteLine($"Итого: {result.Result} р.");
         }
